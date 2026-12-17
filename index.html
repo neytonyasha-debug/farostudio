@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faro Studio — You hit record. We do the rest.</title>
+<meta name="description" content="Send us the raw recording, get back a finished YouTube video. Long-form editing for creators and brands, from Messina to worldwide.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faro Studio — You hit record. We do the rest.">
+<meta property="og:description" content="Send us the raw recording, get back a finished YouTube video. Long-form editing for creators and brands, from Messina to worldwide.">
+<meta property="og:url" content="https://farostudio.eu/">
+<link rel="canonical" href="https://farostudio.eu/">
+<meta property="og:image" content="https://farostudio.eu/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/comfortaa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* fonts are self-hosted (latin, variable): no visitor data goes to Google (GDPR) */
+@font-face{font-family:'Comfortaa';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/comfortaa.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
+:root{--bg:#071410;--bg-soft:#0c1e18;--card:#112620;--line:rgba(255,255,255,.09);--txt:#f2f6f4;--muted:#8fada2;--accent:#a8c8b4;--accent-ink:#071410;--radius:16px;--max:1240px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:400 16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Comfortaa,Inter,sans-serif;font-weight:600;line-height:1.05}
+h2{font-size:clamp(30px,4vw,45px);letter-spacing:-.04em}
+h3{font-size:20px;letter-spacing:-.02em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+section{padding:120px 0}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.lead{color:var(--muted);max-width:560px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 30px;border-radius:100px;font-weight:600;font-size:15px;border:1px solid transparent;transition:.3s var(--ease);cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#c3dccb;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--accent)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;padding:18px 0;transition:.3s}
+header.scrolled{background:rgba(7,20,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:32px}
+.logo{font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.logo b{font-weight:600}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--txt)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:100px;width:44px;height:44px;color:var(--txt);cursor:pointer;font-size:18px}
+.mobile-menu{display:none}
+
+/* hero */
+.hero{position:relative;display:flex;align-items:flex-end;padding:140px 0 56px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(60% 50% at 75% 30%,rgba(168,200,180,.22),transparent 70%),
+ radial-gradient(50% 60% at 10% 90%,rgba(40,90,110,.35),transparent 70%),
+ linear-gradient(180deg,#0d2a2f 0%,#071410 100%)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,16,.55),rgba(7,20,16,.45) 40%,var(--bg) 96%)}
+.hero>.wrap{width:100%;min-width:0}
+.hero-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.sep{width:28px;height:1px;background:var(--line)}
+.hero-title{font-size:clamp(44px,7vw,88px);letter-spacing:-.045em;margin:24px 0 32px;font-weight:500}
+.hero-title .line{display:block}
+.hero-title i{font-style:normal;color:var(--accent);background:linear-gradient(transparent 88%,rgba(168,200,180,.5) 0)}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+
+/* cards */
+
+/* cases */
+#cases{padding-top:24px}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.case{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate}
+.case-bg{position:absolute;inset:0;z-index:-1;transition:transform .8s var(--ease)}
+.case-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,20,16,.92))}
+.case:hover .case-bg{transform:scale(1.06)}
+.case small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.case h3{margin-top:6px}
+.case small,.case h3{padding-right:60px} /* keep captions clear of the play button */
+button.case{font:inherit;color:inherit;text-align:left;background:none;width:100%;cursor:pointer}
+.case:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.case-play{position:absolute;bottom:18px;right:18px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:15px;padding-left:3px;transition:transform .4s var(--ease)}
+.case:hover .case-play{transform:scale(1.1)}
+.vmodal{margin:auto;border:0;padding:0;background:transparent;color:var(--txt);overflow:auto;max-width:none;max-height:100dvh}
+.vmodal::backdrop{background:rgba(3,10,8,.88);backdrop-filter:blur(6px)}
+body:has(.vmodal[open]){overflow:hidden}
+.vmodal video{display:block;width:min(92vw,calc(86vh*16/9));aspect-ratio:16/9;border-radius:12px;background:#000}
+.vmodal-close{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(7,20,16,.7);color:var(--txt);font-size:20px;cursor:pointer}
+.vmodal-close:hover,.vmodal-close:focus-visible{border-color:var(--accent)}
+
+
+
+/* faq */
+.faq{margin-top:48px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:26px 0;font-family:Comfortaa;font-size:20px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);transition:.3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 26px;max-width:720px}
+
+/* contact */
+.contact{background:var(--bg-soft);border-top:1px solid var(--line)}
+.contact-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:40px}
+.contact-cta .mail{font-family:Comfortaa;font-size:20px;font-weight:600;margin-left:6px}
+.contact-cta .mail:hover{color:var(--accent)}
+.contact .muted{color:var(--muted);font-size:14px}
+
+/* footer */
+.site-footer{padding:36px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.site-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-footer nav{display:flex;gap:22px;flex-wrap:wrap}
+.site-footer a:hover{color:var(--txt)}
+
+/* lanyard: two badges side by side on one strap under the header CTA (placed by JS); drag swings them, click a card to flip it */
+body{overflow-x:clip}
+.lanyard{position:absolute;z-index:40;width:0;height:0}
+.swing{position:absolute;left:-180px;top:0;width:360px;transform-origin:50% 0;will-change:transform}
+.strap{display:block;width:24px;height:92px;margin:0 auto;background:#0f2a22;border:1px solid rgba(168,200,180,.18);border-top:0;writing-mode:vertical-rl;font:600 8.5px/22px ui-monospace,Menlo,monospace;letter-spacing:.35em;color:var(--accent);text-align:center;overflow:hidden}
+.clip{display:block;width:38px;height:14px;margin:-2px auto 0;border-radius:4px;background:linear-gradient(#dfe6e2,#8c9a94);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.cards{position:relative;display:flex;gap:26px;width:486px;height:400px;margin-top:-6px;zoom:.74;touch-action:none;-webkit-user-select:none;user-select:none}
+.cards img{-webkit-user-drag:none} /* no native image drag ghost while swinging */
+.cards::before{content:"";position:absolute;z-index:2;top:9px;left:105px;right:105px;height:6px;border-radius:3px;background:linear-gradient(#dfe6e2,#8c9a94);box-shadow:0 2px 4px rgba(0,0,0,.4)} /* rod through both card slots */
+.badge{position:relative;flex:none;display:block;width:230px;height:100%;perspective:1000px;transform-origin:50% 12px;background:none;border:0;padding:0;cursor:grab;touch-action:none;font:inherit;color:inherit;text-align:left}
+.badge:active{cursor:grabbing}
+.badge:first-child{transform:rotate(2deg)} /* tilt bottoms apart so the cards never touch */
+.badge:last-child{transform:rotate(-2deg)}
+.badge:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:16px}
+.badge-in{position:relative;display:block;height:100%;transition:transform .7s var(--ease);transform-style:preserve-3d}
+.badge.flip .badge-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;gap:9px;padding:30px 16px 16px;border-radius:14px;background:#efece3;color:#16221d;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 26px 50px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.06);font:500 9.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.face::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:8px;margin-left:-18px;border-radius:4px;background:#071410}
+.face.back{transform:rotateY(180deg)}
+.b-brand b{display:block;font:700 11px Comfortaa,sans-serif;letter-spacing:.12em;color:#16221d}
+.b-brand b::first-letter{color:#2f6a55}
+.b-brand small,.b-sub{font-size:8px;letter-spacing:.2em;color:#6d7d76}
+.b-pic{display:block;height:172px;border-radius:8px;overflow:hidden;background:radial-gradient(rgba(168,200,180,.16) 1px,transparent 1.5px) 0 0/6px 6px,#0c1e18}
+.b-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.b-name{font:700 17px Comfortaa,sans-serif;letter-spacing:-.02em;color:#16221d}
+.b-role{margin-top:-6px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#4f6159}
+.b-rows{display:grid;grid-template-columns:44px 1fr;gap:4px 8px;padding-top:9px;border-top:1px solid rgba(0,0,0,.1)}
+.b-rows dt{color:#7d8c86;font-size:8px;letter-spacing:.18em}
+.b-rows dd{font-weight:600}
+.b-rows .b-mail{grid-column:1/-1} /* no label: the address needs the full row */
+.b-foot{margin-top:auto;padding-top:9px;border-top:1px solid rgba(0,0,0,.1);text-align:center;font-size:8.5px;letter-spacing:.3em;color:#6d7d76}
+.b-stripe{height:26px;border-radius:3px;background:repeating-linear-gradient(135deg,#0f2a22 0 6px,#16362c 6px 12px)}
+.b-line{display:flex;justify-content:space-between;font-weight:700}
+.b-code{height:30px;border-radius:3px;background:repeating-linear-gradient(90deg,#16221d 0 2px,transparent 2px 4px,#16221d 4px 5px,transparent 5px 8px,#16221d 8px 11px,transparent 11px 13px) 8px 4px/70% 22px no-repeat,#fff}
+.b-write{display:flex;flex-direction:column;gap:3px;padding:10px 0;border-block:1px solid rgba(0,0,0,.1)}
+.b-write b{font-size:10.5px}
+@media (min-width:901px){.hero-title,.hero-bottom{padding-right:380px}} /* keep the slogan and buttons clear of the badges */
+@media (min-width:901px) and (max-width:1279px){.hero-title,.hero-bottom{padding-right:490px}} /* badges take ~480px here */
+.b-sign{margin-top:auto;font:italic 26px/1 "Snell Roundhand","Brush Script MT",cursive;color:#16221d;border-bottom:1px solid rgba(0,0,0,.15);padding-bottom:4px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:900px){
+ section{padding:84px 0}
+ .hero{padding:112px 0 40px}
+ .nav-links,.nav .btn{display:none}
+ .burger{display:block}
+ .lanyard{display:none}
+ .burger{margin-left:auto}
+ .mobile-menu.open{display:flex;flex-direction:column;gap:18px;padding:24px 28px;background:rgba(7,20,16,.96);border-bottom:1px solid var(--line);font-family:Comfortaa;font-size:22px}
+ .cases{grid-template-columns:1fr}
+ /* narrow tiles: caption goes under the 16:9 poster instead of over it (top padding = poster height) */
+ .case{aspect-ratio:auto;padding:calc(56.25% + 14px) 18px 18px;background:var(--card)}
+ .case-bg{bottom:auto;aspect-ratio:16/9}
+ .case-bg::after{display:none}
+ .case-play{width:40px;height:40px;top:0;bottom:auto;right:12px;margin-top:calc(56.25% - 52px)}
+ .case small,.case h3{padding-right:0}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><b>FARO</b> STUDIO</a>
+    <nav class="nav-links">
+      <a href="#cases">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" data-mail class="btn btn-primary">Get in touch</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <nav class="mobile-menu">
+    <a href="#cases">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="lanyard">
+  <div class="swing">
+    <span class="strap" aria-hidden="true">FARO · STUDIO · FARO</span>
+    <span class="clip" aria-hidden="true"></span>
+    <span class="cards">
+      <button type="button" class="badge" aria-label="Askhat Kairzhanov, Faro Studio badge">
+        <span class="badge-in">
+          <span class="face">
+            <span class="b-brand"><b>▲ FARO STUDIO</b><small>MOTION DESIGNER · MESSINA</small></span>
+            <span class="b-pic"><img src="work/askhat.jpg" alt="Askhat Kairzhanov" width="574" height="739" draggable="false"></span>
+            <span class="b-name">Askhat Kairzhanov</span>
+            <span class="b-role">Visuals that hook viewers</span>
+            <dl class="b-rows"><dt>ID</dt><dd>FS-2026-01</dd><dt>BASE</dt><dd>Messina, IT</dd><dd class="b-mail" data-mail-text>farostudio.it@gmail.com</dd></dl>
+            <span class="b-foot">RECORD · EDIT · PUBLISH</span>
+          </span>
+          <span class="face back">
+            <span class="b-stripe"></span>
+            <span class="b-line"><span>NO. FS-2026-01</span><span>MESSINA · IT</span></span>
+            <span class="b-code"></span>
+            <span class="b-write"><b>Got footage? Write to us</b><span data-mail-text>farostudio.it@gmail.com</span></span>
+            <span class="b-sign">Askhat Kairzhanov</span>
+            <span class="b-sub">AUTHORIZED SIGNATURE</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="badge" aria-label="Alikhan Abilov, Faro Studio badge">
+        <span class="badge-in">
+          <span class="face">
+            <span class="b-brand"><b>▲ FARO STUDIO</b><small>VIDEO EDITOR · MESSINA</small></span>
+            <span class="b-pic"><img src="work/alikhan.jpg" alt="Alikhan Abilov" width="574" height="739" draggable="false"></span>
+            <span class="b-name">Alikhan Abilov</span>
+            <span class="b-role">Main weapons: Storytelling, Pacing</span>
+            <dl class="b-rows"><dt>ID</dt><dd>FS-2026-02</dd><dt>BASE</dt><dd>Messina, IT</dd><dd class="b-mail" data-mail-text>farostudio.it@gmail.com</dd></dl>
+            <span class="b-foot">RECORD · EDIT · PUBLISH</span>
+          </span>
+          <span class="face back">
+            <span class="b-stripe"></span>
+            <span class="b-line"><span>NO. FS-2026-02</span><span>MESSINA · IT</span></span>
+            <span class="b-code"></span>
+            <span class="b-write"><b>Got footage? Write to us</b><span data-mail-text>farostudio.it@gmail.com</span></span>
+            <span class="b-sign">Alikhan Abilov</span>
+            <span class="b-sub">AUTHORIZED SIGNATURE</span>
+          </span>
+        </span>
+      </button>
+    </span>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="hero-kicker"><span class="dot"></span><span>Messina · Worldwide</span></p>
+    <h1 class="hero-title"><span class="line"><span>You hit record.</span></span><span class="line"><span>We do <i>the rest.</i></span></span></h1>
+    <div class="hero-bottom">
+      <p class="lead">Send us the raw recording. We send back a finished YouTube video.</p>
+      <div class="hero-actions">
+        <a href="#contact" data-mail class="btn btn-primary">Discuss a project</a>
+        <a href="#cases" class="btn btn-ghost">See our work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="cases">
+  <div class="wrap">
+    <h2>Portfolio</h2>
+    <div class="cases">
+      <button type="button" class="case" aria-haspopup="dialog" data-video="work/persse.mp4" data-poster="work/persse-poster.jpg"><div class="case-bg" style="background:url(work/persse-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Baxter Persse · 770K views</small><h3>I Tried AI Dropshipping for 7 Days</h3></button>
+      <button type="button" class="case" aria-haspopup="dialog" data-video="work/nazareth.mp4" data-poster="work/nazareth-poster.jpg"><div class="case-bg" style="background:url(work/nazareth-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Nathan Nazareth · 26K views</small><h3>The New Way to Start Dropshipping in 2027</h3></button>
+      <button type="button" class="case" aria-haspopup="dialog" data-video="work/higherlevels.mp4" data-poster="work/higherlevels-poster.jpg"><div class="case-bg" style="background:url(work/higherlevels-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Tech Sales With Higher Levels</small><h3>What is Enterprise Sales?</h3></button>
+      <button type="button" class="case" aria-haspopup="dialog" data-video="work/trivellato.mp4" data-poster="work/trivellato-poster.jpg"><div class="case-bg" style="background:url(work/trivellato-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Paolo Trivellato</small><h3>Grok Bot Just Changed LinkedIn Content Forever</h3></button>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>What people usually ask</h2>
+    <div class="faq"><details><summary>How long does editing take?</summary><p>A long-form YouTube video usually takes 3–7 working days, depending on the length of the recording and the amount of graphics.</p></details><details><summary>How much does editing cost?</summary><p>It depends on the length of the raw recording and how much graphics the video needs. Email us the length of your footage — we'll name the exact price.</p></details><details><summary>How do I send my footage?</summary><p>Any way you like: Google Drive, Dropbox, WeTransfer or a link to your server. We accept all common camera formats.</p></details></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's work together</h2>
+    <p class="lead" style="margin-top:12px">We reply within 24 hours.</p>
+    <div class="contact-cta">
+      <a class="btn btn-primary" href="#contact" data-mail>Email us</a>
+      <a class="mail" href="#contact" data-mail data-mail-text>farostudio.it@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<dialog class="vmodal" id="vmodal" aria-label="Video">
+  <button type="button" class="vmodal-close" aria-label="Close video">✕</button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Faro Studio, 2026 · Messina, Italia</span>
+    <nav>
+      <a href="#cases">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+// header + mobile menu
+const header = document.getElementById("header");
+addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 40), {passive:true});
+const burger = document.querySelector(".burger"), menu = document.querySelector(".mobile-menu");
+burger.onclick = () => burger.setAttribute("aria-expanded", menu.classList.toggle("open"));
+menu.onclick = e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } };
+
+// portfolio video lightbox: native <dialog> gives Esc-to-close and a focus trap
+// the one place to change the contact address
+const MAIL = "farostudio.it@gmail.com";
+document.querySelectorAll("[data-mail]").forEach(a => a.href = "mailto:" + MAIL);
+document.querySelectorAll("[data-mail-text]").forEach(el => el.textContent = MAIL);
+
+const vm = document.getElementById("vmodal"), vv = vm.querySelector("video");
+let opener = null;
+document.querySelectorAll(".case[data-video]").forEach(b => b.onclick = () => {
+  opener = b;
+  vm.setAttribute("aria-label", b.querySelector("h3").textContent);
+  if (!vv.src.endsWith(b.dataset.video)) { vv.poster = b.dataset.poster; vv.src = b.dataset.video; }
+  vm.showModal();
+  vv.play().catch(() => {});
+});
+// stop playback synchronously on every close path: the async "close" event can arrive late or not at all
+const shut = () => { vv.pause(); if (vm.open) vm.close(); opener && opener.focus(); };
+vm.querySelector(".vmodal-close").onclick = shut;
+vm.addEventListener("click", e => { if (e.target === vm) shut(); }); // click on the backdrop
+vm.addEventListener("cancel", shut); // Esc
+
+// lanyard: a damped pendulum pivoting under the header CTA; drag swings it, a click without a drag flips the card
+const lan = document.querySelector(".lanyard"), sw = lan.querySelector(".swing"), cards = lan.querySelector(".cards"), cta = document.querySelector(".nav .btn");
+// the header is fixed, so the CTA's viewport position is also its position at the top of the page
+// pivot under the CTA's centre, but never so far right that the 230px card runs off the screen
+const place = () => { const r = cta.getBoundingClientRect(), w = document.documentElement.clientWidth; lan.style.left = Math.min(r.left + r.width / 2, w - sw.offsetWidth / 2 - 12) + "px"; lan.style.top = r.bottom + 4 + "px"; };
+place(); addEventListener("resize", place); document.fonts && document.fonts.ready.then(place);
+const clamp = (x, m) => Math.max(-m, Math.min(m, x));
+let ang = 0, vel = 0, drag = null, moved = false, pressed = null, raf = 0, last = 0;
+function tick(t){
+  const dt = Math.min((t - last) / 1000, .032); last = t;
+  if (!drag) { vel += (-28 * ang - 1.6 * vel) * dt; ang += vel * dt; }
+  sw.style.transform = `rotate(${ang}rad)`;
+  raf = drag || Math.abs(ang) > 1e-3 || Math.abs(vel) > 1e-3 ? requestAnimationFrame(tick) : 0;
+}
+const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+const angleAt = e => { const r = lan.getBoundingClientRect(); return -Math.atan2(e.clientX - r.left, e.clientY - r.top); };
+cards.addEventListener("pointerdown", e => {
+  cards.setPointerCapture(e.pointerId); pressed = e.target.closest(".badge");
+  drag = { off: ang - angleAt(e), x: e.clientX, y: e.clientY, t: e.timeStamp }; moved = false; vel = 0; run();
+});
+cards.addEventListener("pointermove", e => {
+  if (!drag) return;
+  if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) moved = true;
+  const n = clamp(drag.off + angleAt(e), 1.1);
+  vel = clamp((n - ang) / Math.max((e.timeStamp - drag.t) / 1000, .008), 8); drag.t = e.timeStamp; ang = n;
+});
+const drop = () => { drag = null; };
+cards.addEventListener("dragstart", e => e.preventDefault()); // the browser's own image drag would steal the pointer mid-swing
+cards.addEventListener("pointerup", drop); cards.addEventListener("pointercancel", drop);
+// pointer capture retargets a mouse click to .cards, so fall back to the card that was pressed; keyboard clicks hit the card itself
+cards.addEventListener("click", e => {
+  const card = e.target.closest(".badge") || pressed;
+  if (card && !moved) card.classList.toggle("flip");
+  moved = false;
+});
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) { vel = 2.2; run(); } // swing in on load
+
+
+</script>
+</body>
+</html>
