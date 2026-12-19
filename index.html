@@ -72,6 +72,24 @@ header.scrolled{background:rgba(7,20,16,.82);backdrop-filter:blur(14px);border-b
 /* cases */
 #cases{padding-top:24px}
 .cases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+/* results: real numbers from the portfolio videos (YouTube, Dec 2026) */
+.results{padding-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.stat{padding:30px 26px;border:1px solid var(--line);border-radius:20px;background:var(--bg-soft)}
+.stat b{display:block;font:600 clamp(40px,5vw,64px)/1 Comfortaa,sans-serif;letter-spacing:-.05em;color:var(--accent)}
+.stat span{display:block;margin-top:14px;color:var(--muted);font-size:15px;line-height:1.4}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* client reviews, quoted as the clients wrote them */
+.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.review{display:flex;flex-direction:column;gap:24px;margin:0;padding:30px 28px;border:1px solid var(--line);border-radius:20px;background:var(--bg-soft)}
+.review blockquote{margin:0;font-size:19px;line-height:1.5;color:var(--txt)}
+.review figcaption{display:flex;align-items:center;gap:14px;margin-top:auto}
+.review img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.review figcaption b{display:block;font-weight:600}
+.review figcaption a{color:var(--muted);font-size:14px}
+.review figcaption a:hover{color:var(--accent)}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}.review blockquote{font-size:17px}}
+@media (max-width:480px){.stat{padding:22px 18px}.stat span{font-size:13px}}
 .case{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate}
 .case-bg{position:absolute;inset:0;z-index:-1;transition:transform .8s var(--ease)}
 .case-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,20,16,.92))}
@@ -257,14 +275,38 @@ body{overflow-x:clip}
 </section>
 
 
+<section id="results" class="results">
+  <div class="wrap">
+    <h2>Results</h2>
+    <div class="stats">
+      <div class="stat"><b>930K+</b><span>views on the videos in our portfolio</span></div>
+      <div class="stat"><b>15K+</b><span>likes on those videos</span></div>
+      <div class="stat"><b>760K+</b><span>combined subscribers of the channels we edit for</span></div>
+      <div class="stat"><b>3–7</b><span>working days from raw footage to finished video</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="cases">
   <div class="wrap">
     <h2>Portfolio</h2>
     <div class="cases">
-      <button type="button" class="case" aria-haspopup="dialog" data-video="work/persse.mp4" data-poster="work/persse-poster.jpg"><div class="case-bg" style="background:url(work/persse-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Baxter Persse · 770K views</small><h3>I Tried AI Dropshipping for 7 Days</h3></button>
-      <button type="button" class="case" aria-haspopup="dialog" data-video="work/nazareth.mp4" data-poster="work/nazareth-poster.jpg"><div class="case-bg" style="background:url(work/nazareth-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Nathan Nazareth · 26K views</small><h3>The New Way to Start Dropshipping in 2027</h3></button>
-      <button type="button" class="case" aria-haspopup="dialog" data-video="work/verlaat.mp4" data-poster="work/verlaat-poster.jpg"><div class="case-bg" style="background:url(work/verlaat-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Bob Verlaat · 89K views</small><h3>How I Would Build a Premium Tea Brand</h3></button>
+      <button type="button" class="case" aria-haspopup="dialog" data-video="work/persse.mp4" data-poster="work/persse-poster.jpg"><div class="case-bg" style="background:url(work/persse-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Baxter Persse · 804K views</small><h3>I Tried AI Dropshipping for 7 Days</h3></button>
+      <button type="button" class="case" aria-haspopup="dialog" data-video="work/nazareth.mp4" data-poster="work/nazareth-poster.jpg"><div class="case-bg" style="background:url(work/nazareth-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Nathan Nazareth · 30K views</small><h3>The New Way to Start Dropshipping in 2027</h3></button>
+      <button type="button" class="case" aria-haspopup="dialog" data-video="work/verlaat.mp4" data-poster="work/verlaat-poster.jpg"><div class="case-bg" style="background:url(work/verlaat-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Bob Verlaat · 101K views</small><h3>How I Would Build a Premium Tea Brand</h3></button>
       <button type="button" class="case" aria-haspopup="dialog" data-video="work/trivellato.mp4" data-poster="work/trivellato-poster.jpg"><div class="case-bg" style="background:url(work/trivellato-poster.jpg) center/cover"></div><span class="case-play" aria-hidden="true">▶</span><small>Paolo Trivellato</small><h3>Grok Bot Just Changed LinkedIn Content Forever</h3></button>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <h2>What our clients say</h2>
+    <div class="reviews">
+      <figure class="review"><blockquote>“Seriously, you guys killed it with the edit. Loved how it turned out. Thanks a ton!”</blockquote><figcaption><img src="work/persse-avatar.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Baxter Persse</b><a href="https://www.youtube.com/channel/UCmd7GL4em9-bq53_8mOjqsQ" target="_blank" rel="noopener">YouTube · 137K subscribers</a></span></figcaption></figure>
+      <figure class="review"><blockquote>“Made my life a whole lot easier. Super easy to work with and the final video came out great!”</blockquote><figcaption><img src="work/nazareth-avatar.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Nathan Nazareth</b><a href="https://www.youtube.com/channel/UC8HGfwObJ9DwbRX3xmwg1xg" target="_blank" rel="noopener">YouTube · 606K subscribers</a></span></figcaption></figure>
+      <figure class="review"><blockquote>“Really liked the subtle details in this edit. Everything felt clean and intentional, exactly the vibe I was going for.”</blockquote><figcaption><img src="work/verlaat-avatar.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Bob Verlaat</b><a href="https://www.youtube.com/channel/UCMhsFZlw7MnMVA_2duw8MSw" target="_blank" rel="noopener">YouTube · 15.6K subscribers</a></span></figcaption></figure>
+      <figure class="review"><blockquote>“Such a good edit, thanks for making this one happen.”</blockquote><figcaption><img src="work/trivellato-avatar.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Paolo Trivellato</b><a href="https://www.youtube.com/channel/UCxBhiU6DrRpaEM_oz4B3zlw" target="_blank" rel="noopener">YouTube · 2.5K subscribers</a></span></figcaption></figure>
     </div>
   </div>
 </section>
